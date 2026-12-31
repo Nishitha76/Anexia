@@ -1,5 +1,26 @@
 import { supabase } from '@/lib/supabase';
 import { buildAppRedirectUrl } from '@/lib/appUrl';
+import {
+  addStandaloneWishlistItem,
+  clearStandaloneCart,
+  deleteStandaloneAddress,
+  fetchStandaloneCustomerCartLines,
+  getStandaloneOrderDetail,
+  getStandaloneSession,
+  listStandaloneAddresses,
+  listStandaloneOrders,
+  listStandaloneWishlist,
+  mergeGuestEntriesIntoStandaloneCart,
+  placeStandaloneCodOrder,
+  previewStandaloneCheckout,
+  registerStandaloneAccount,
+  removeStandaloneWishlistItem,
+  saveStandaloneAddress,
+  setStandaloneCartItemQty,
+  signInStandaloneAccount,
+  signOutStandaloneAccount,
+  updateStandaloneProfile,
+} from '@/lib/standaloneAccountStore';
 import { hydrateStandaloneCartLines } from '@/lib/standaloneCatalogue';
 import { getEffectiveVariantPrice } from '@/lib/storefrontPricing';
 import { getPublicStorageUrl } from '@/services/adminService';
@@ -24,7 +45,7 @@ function requireSupabase() {
 }
 
 export async function getCustomerAuthSession(): Promise<CustomerSessionUser | null> {
-  if (!supabase) return null;
+  if (!supabase) return getStandaloneSession();
   const { data: userRes, error: userErr } = await supabase.auth.getUser();
   if (userErr || !userRes.user) return null;
 
@@ -53,6 +74,9 @@ export async function signInCustomerAccount(
   email: string,
   password: string,
 ): Promise<CustomerSessionUser> {
+  if (!supabase) {
+    return signInStandaloneAccount(email, password);
+  }
   const client = requireSupabase();
   const { error } = await client.auth.signInWithPassword({
     email: email.trim().toLowerCase(),
@@ -74,6 +98,9 @@ export async function registerCustomerAccount(input: {
   fullName: string;
   phone?: string;
 }): Promise<{ session: CustomerSessionUser | null; confirmationRequired: boolean }> {
+  if (!supabase) {
+    return registerStandaloneAccount(input);
+  }
   const client = requireSupabase();
   const { data, error } = await client.auth.signUp({
     email: input.email.trim().toLowerCase(),
@@ -121,7 +148,10 @@ export async function sendCustomerPasswordReset(email: string): Promise<void> {
 }
 
 export async function signOutCustomerAccount(): Promise<void> {
-  if (!supabase) return;
+  if (!supabase) {
+    signOutStandaloneAccount();
+    return;
+  }
   await supabase.auth.signOut();
 }
 
@@ -129,6 +159,9 @@ export async function updateCustomerProfileDetails(input: {
   fullName: string;
   phone: string;
 }): Promise<CustomerSessionUser> {
+  if (!supabase) {
+    return updateStandaloneProfile(input);
+  }
   const client = requireSupabase();
   const { data, error } = await client.rpc('ensure_customer_profile', {
     p_full_name: input.fullName.trim(),
@@ -147,6 +180,9 @@ export async function updateCustomerProfileDetails(input: {
 }
 
 export async function listCustomerAddresses(): Promise<CustomerAddress[]> {
+  if (!supabase) {
+    return listStandaloneAddresses();
+  }
   const client = requireSupabase();
   const { data, error } = await client
     .from('customer_addresses')
@@ -177,6 +213,10 @@ export async function saveCustomerAddress(
   input: Omit<CustomerAddress, 'id' | 'customerId' | 'countryCode'>,
   addressId?: string,
 ): Promise<void> {
+  if (!supabase) {
+    saveStandaloneAddress(customerId, input, addressId);
+    return;
+  }
   const client = requireSupabase();
   if (input.isDefault) {
     await client
@@ -211,6 +251,10 @@ export async function saveCustomerAddress(
 }
 
 export async function deleteCustomerAddress(addressId: string): Promise<void> {
+  if (!supabase) {
+    deleteStandaloneAddress(addressId);
+    return;
+  }
   const client = requireSupabase();
   const { error } = await client.from('customer_addresses').delete().eq('id', addressId);
   if (error) throw new Error(error.message);
@@ -328,6 +372,9 @@ export async function hydrateVariantLines(
 }
 
 export async function fetchDbCartLines(customerId: string): Promise<CartLineItem[]> {
+  if (!supabase) {
+    return fetchStandaloneCustomerCartLines(customerId);
+  }
   const client = requireSupabase();
   const { data: cartRow } = await client
     .from('carts')
@@ -352,6 +399,9 @@ export async function mergeGuestEntriesIntoDbCart(
   customerId: string,
   guestEntries: Array<{ variantId: string; quantity: number }>,
 ): Promise<CartLineItem[]> {
+  if (!supabase) {
+    return mergeGuestEntriesIntoStandaloneCart(customerId, guestEntries);
+  }
   const client = requireSupabase();
   if (guestEntries.length === 0) {
     return fetchDbCartLines(customerId);
@@ -385,6 +435,10 @@ export async function setDbCartItemQty(
   variantId: string,
   quantity: number,
 ): Promise<void> {
+  if (!supabase) {
+    setStandaloneCartItemQty(customerId, variantId, quantity);
+    return;
+  }
   const client = requireSupabase();
   const cartId = await ensureDbCartId(customerId);
   if (quantity < 1) {
@@ -406,6 +460,10 @@ export async function setDbCartItemQty(
 }
 
 export async function clearDbCart(customerId: string): Promise<void> {
+  if (!supabase) {
+    clearStandaloneCart(customerId);
+    return;
+  }
   const client = requireSupabase();
   const { data: cartRow } = await client
     .from('carts')
@@ -418,6 +476,9 @@ export async function clearDbCart(customerId: string): Promise<void> {
 }
 
 export async function listCustomerWishlist(customerId: string): Promise<WishlistEntry[]> {
+  if (!supabase) {
+    return listStandaloneWishlist(customerId);
+  }
   const client = requireSupabase();
   const { data, error } = await client
     .from('wishlists')
@@ -466,6 +527,10 @@ export async function addCustomerWishlistItem(
   productId: string,
   variantId?: string | null,
 ): Promise<void> {
+  if (!supabase) {
+    addStandaloneWishlistItem(customerId, productId, variantId);
+    return;
+  }
   const client = requireSupabase();
   const { error } = await client
     .from('wishlists')
@@ -480,6 +545,10 @@ export async function removeCustomerWishlistItem(
   customerId: string,
   productId: string,
 ): Promise<void> {
+  if (!supabase) {
+    removeStandaloneWishlistItem(customerId, productId);
+    return;
+  }
   const client = requireSupabase();
   const { error } = await client
     .from('wishlists')
@@ -493,6 +562,9 @@ export async function previewCustomerCheckout(params: {
   addressId?: string;
   couponCode?: string;
 }): Promise<CheckoutPreview> {
+  if (!supabase) {
+    return previewStandaloneCheckout(params);
+  }
   const client = requireSupabase();
   const { data, error } = await client.rpc('preview_storefront_checkout', {
     p_address_id: params.addressId || null,
@@ -515,6 +587,18 @@ export async function placeCustomerOrder(params: {
   currency: string;
   createdAt: string;
 }> {
+  if (!supabase) {
+    const res = placeStandaloneCodOrder(params);
+    return {
+      orderNumber: res.orderNumber,
+      orderStatus: 'confirmed',
+      paymentStatus: 'cod_pending',
+      fulfilmentStatus: 'unfulfilled',
+      totalAmount: res.totalAmount,
+      currency: 'INR',
+      createdAt: new Date().toISOString(),
+    };
+  }
   const client = requireSupabase();
   const { data, error } = await client.rpc('place_storefront_order', {
     p_address_id: params.addressId,
@@ -534,6 +618,9 @@ export async function placeCustomerOrder(params: {
 }
 
 export async function listCustomerOrders(): Promise<CustomerOrderSummary[]> {
+  if (!supabase) {
+    return listStandaloneOrders();
+  }
   const client = requireSupabase();
   const { data, error } = await client.rpc('list_customer_orders');
   if (error) throw new Error(error.message);
@@ -556,6 +643,9 @@ export async function listCustomerOrders(): Promise<CustomerOrderSummary[]> {
 export async function getCustomerOrderDetail(
   orderNumber: string,
 ): Promise<CustomerOrderDetail | null> {
+  if (!supabase) {
+    return getStandaloneOrderDetail(orderNumber);
+  }
   const client = requireSupabase();
   const { data, error } = await client.rpc('get_customer_order_detail', {
     p_order_number: orderNumber.trim(),

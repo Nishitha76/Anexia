@@ -49,6 +49,13 @@ export function CheckoutPage() {
     queryFn: getPublicPaymentConfig,
   });
 
+  useEffect(() => {
+    const cfg = paymentConfigQuery.data;
+    if (cfg && !cfg.razorpayConfigured && cfg.codEnabled) {
+      setPaymentMethod('cod');
+    }
+  }, [paymentConfigQuery.data]);
+
   const addressesQuery = useQuery({
     queryKey: ['storefront', 'addresses', customer?.customerId],
     queryFn: listCustomerAddresses,

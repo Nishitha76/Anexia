@@ -1,3 +1,4 @@
+import { placeStandaloneCodOrder } from '@/lib/standaloneAccountStore';
 import { supabase } from '@/lib/supabase';
 
 export interface PaymentGatewayStatus {
@@ -99,7 +100,12 @@ export function getPaymentGatewayStatus(): PaymentGatewayStatus {
 }
 
 export async function getPublicPaymentConfig(): Promise<PublicPaymentConfig> {
-  if (!supabase) return DEFAULT_PUBLIC_CONFIG;
+  if (!supabase) {
+    return {
+      ...DEFAULT_PUBLIC_CONFIG,
+      codEnabled: true,
+    };
+  }
   const { data, error } = await supabase.rpc('get_public_payment_config');
   if (error || !data) {
     return DEFAULT_PUBLIC_CONFIG;
@@ -209,7 +215,9 @@ export async function placeCodOrder(params: {
   totalAmount: number;
   invoiceNumber: string | null;
 }> {
-  if (!supabase) throw new Error('Supabase client is not configured.');
+  if (!supabase) {
+    return placeStandaloneCodOrder(params);
+  }
   const { data, error } = await supabase.rpc('create_cod_order', {
     p_address_id: params.addressId,
     p_coupon_code: params.couponCode?.trim() || null,
