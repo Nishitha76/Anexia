@@ -98,7 +98,13 @@ export async function uploadAdminMedia(params: {
 
 export function getPublicStorageUrl(bucket: string, storagePath: string): string {
   if (!storagePath) return '';
-  if (/^(https?:|data:|\/)/i.test(storagePath)) return storagePath;
+  if (/^(https?:|data:)/i.test(storagePath)) return storagePath;
+  if (bucket === 'local' || storagePath.startsWith('images/') || storagePath.startsWith('/images/')) {
+    const base = import.meta.env.BASE_URL || '/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    return `${normalizedBase}${storagePath.replace(/^\/+/, '')}`;
+  }
+  if (storagePath.startsWith('/')) return storagePath;
   if (!supabase) return '';
   const { data } = supabase.storage.from(bucket).getPublicUrl(storagePath);
   return data.publicUrl;

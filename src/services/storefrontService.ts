@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { getPublicStorageUrl } from '@/services/adminService';
 import { getEffectiveVariantPrice } from '@/lib/storefrontPricing';
 import {
+  STANDALONE_BANNERS,
   STANDALONE_BRANDS,
   STANDALONE_CATEGORIES,
   STANDALONE_COUPONS,
@@ -384,7 +385,7 @@ export async function getStorefrontOverview(): Promise<StorefrontOverviewData> {
       settings: STANDALONE_SETTINGS,
       categories: STANDALONE_CATEGORIES,
       brands: STANDALONE_BRANDS,
-      banners: [],
+      banners: STANDALONE_BANNERS,
       featuredProducts: STANDALONE_PRODUCTS,
       approvedReviews: [],
       journalPosts: STANDALONE_JOURNAL_POSTS,

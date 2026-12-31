@@ -1,5 +1,6 @@
 import type {
   CartLineItem,
+  StorefrontBanner,
   StorefrontBrand,
   StorefrontCategory,
   StorefrontContentPost,
@@ -8,6 +9,7 @@ import type {
   StorefrontSettings,
   StorefrontShippingRule,
 } from '@/types/storefront';
+import { getPublicStorageUrl } from '@/services/adminService';
 import { getEffectiveVariantPrice } from './storefrontPricing';
 
 export const STANDALONE_SETTINGS: StorefrontSettings = {
@@ -37,7 +39,7 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'face-care',
     name: 'Face Care',
     description: 'Serums, moisturizers, cleansers, and face creams.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/daily-barrier-serum.jpg',
     sortOrder: 1,
   },
   {
@@ -46,7 +48,7 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'serums',
     name: 'Serums',
     description: 'Targeted daily facial serums.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/daily-barrier-serum.jpg',
     sortOrder: 2,
   },
   {
@@ -55,7 +57,7 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'cleansers',
     name: 'Cleansers',
     description: 'Gentle daily facial cleansers.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/gentle-gel-cleanser.jpg',
     sortOrder: 3,
   },
   {
@@ -64,7 +66,7 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'moisturizers',
     name: 'Moisturizers',
     description: 'Lightweight barrier moisturizers and creams.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/ceramide-comfort-cream.jpg',
     sortOrder: 4,
   },
   {
@@ -73,7 +75,7 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'body-care',
     name: 'Body Care',
     description: 'Body lotions, body oils, and body washes.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/oat-squalane-body-lotion.jpg',
     sortOrder: 5,
   },
   {
@@ -82,7 +84,7 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'lip-care',
     name: 'Lip Care',
     description: 'Nourishing lip balms and everyday lipsticks.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/peptide-lip-balm.jpg',
     sortOrder: 6,
   },
   {
@@ -91,8 +93,39 @@ export const STANDALONE_CATEGORIES: StorefrontCategory[] = [
     slug: 'gift-sets',
     name: 'Gift Sets',
     description: 'Curated skincare bundles and gift boxes.',
-    imageStoragePath: '',
+    imageStoragePath: 'images/products/anexia-daily-routine-kit.jpg',
     sortOrder: 7,
+  },
+];
+
+export const STANDALONE_BANNERS: StorefrontBanner[] = [
+  {
+    id: 'anx-banner-hero',
+    slot: 'hero',
+    title: 'Thoughtful Skincare, Timeless You.',
+    subtitle:
+      'Simple, transparent skincare and beauty essentials with full ingredient clarity and verified stock.',
+    ctaLabel: 'Shop Now',
+    ctaUrl: '/shop',
+    imageStoragePath: 'images/banners/hero-skincare.jpg',
+    imageAlt: 'ANEXIA minimalist skincare bottles on sunlit travertine vanity shelf',
+    sortOrder: 1,
+    startsAt: null,
+    endsAt: null,
+  },
+  {
+    id: 'anx-banner-story',
+    slot: 'editorial_story',
+    title: 'The ANEXIA Philosophy',
+    subtitle:
+      'Every ANEXIA formula pairs straightforward routines with full ingredient clarity, directions for use, suitability notes, and batch storage standards.',
+    ctaLabel: 'Discover Ingredients',
+    ctaUrl: '/ingredients',
+    imageStoragePath: 'images/banners/philosophy-ritual.jpg',
+    imageAlt: 'ANEXIA skincare ritual flatlay on travertine stone',
+    sortOrder: 2,
+    startsAt: null,
+    endsAt: null,
   },
 ];
 
@@ -120,7 +153,18 @@ export const STANDALONE_PRODUCTS: StorefrontProduct[] = [
     storageInstructions: 'Store in a cool, dry place away from direct sunlight.',
     isFeatured: true,
     createdAt: '2026-12-31T00:00:00Z',
-    images: [],
+    images: [
+      {
+        id: 'anx-img-serum-1',
+        productId: 'anx-prod-serum',
+        variantId: null,
+        storageBucket: 'local',
+        storagePath: 'images/products/daily-barrier-serum.jpg',
+        altText: 'ANEXIA Daily Barrier Serum frosted glass dropper bottle',
+        sortOrder: 1,
+        isPrimary: true,
+      },
+    ],
     ratingAverage: 4.8,
     reviewCount: 12,
     variants: [
@@ -193,7 +237,18 @@ export const STANDALONE_PRODUCTS: StorefrontProduct[] = [
     storageInstructions: 'Keep cap tightly closed at room temperature.',
     isFeatured: true,
     createdAt: '2026-12-30T00:00:00Z',
-    images: [],
+    images: [
+      {
+        id: 'anx-img-cleanser-1',
+        productId: 'anx-prod-cleanser',
+        variantId: null,
+        storageBucket: 'local',
+        storagePath: 'images/products/gentle-gel-cleanser.jpg',
+        altText: 'ANEXIA Gentle Gel Cleanser pump bottle',
+        sortOrder: 1,
+        isPrimary: true,
+      },
+    ],
     ratingAverage: 4.7,
     reviewCount: 9,
     variants: [
@@ -244,7 +299,18 @@ export const STANDALONE_PRODUCTS: StorefrontProduct[] = [
     storageInstructions: 'Store below 25°C away from direct heat.',
     isFeatured: true,
     createdAt: '2026-12-29T00:00:00Z',
-    images: [],
+    images: [
+      {
+        id: 'anx-img-moisturizer-1',
+        productId: 'anx-prod-moisturizer',
+        variantId: null,
+        storageBucket: 'local',
+        storagePath: 'images/products/ceramide-comfort-cream.jpg',
+        altText: 'ANEXIA Ceramide Comfort Cream frosted glass jar',
+        sortOrder: 1,
+        isPrimary: true,
+      },
+    ],
     ratingAverage: 4.9,
     reviewCount: 15,
     variants: [
@@ -295,7 +361,18 @@ export const STANDALONE_PRODUCTS: StorefrontProduct[] = [
     storageInstructions: 'Keep out of direct sunlight.',
     isFeatured: true,
     createdAt: '2026-12-28T00:00:00Z',
-    images: [],
+    images: [
+      {
+        id: 'anx-img-body-1',
+        productId: 'anx-prod-body',
+        variantId: null,
+        storageBucket: 'local',
+        storagePath: 'images/products/oat-squalane-body-lotion.jpg',
+        altText: 'ANEXIA Oat & Squalane Body Lotion bottle',
+        sortOrder: 1,
+        isPrimary: true,
+      },
+    ],
     ratingAverage: 4.6,
     reviewCount: 7,
     variants: [
@@ -346,7 +423,18 @@ export const STANDALONE_PRODUCTS: StorefrontProduct[] = [
     storageInstructions: 'Store away from heat.',
     isFeatured: true,
     createdAt: '2026-12-27T00:00:00Z',
-    images: [],
+    images: [
+      {
+        id: 'anx-img-lip-1',
+        productId: 'anx-prod-lip',
+        variantId: null,
+        storageBucket: 'local',
+        storagePath: 'images/products/peptide-lip-balm.jpg',
+        altText: 'ANEXIA Peptide Conditioning Lip Balm tube',
+        sortOrder: 1,
+        isPrimary: true,
+      },
+    ],
     ratingAverage: 4.8,
     reviewCount: 11,
     variants: [
@@ -396,7 +484,18 @@ export const STANDALONE_PRODUCTS: StorefrontProduct[] = [
     storageInstructions: 'Store below 25°C.',
     isFeatured: true,
     createdAt: '2026-12-26T00:00:00Z',
-    images: [],
+    images: [
+      {
+        id: 'anx-img-kit-1',
+        productId: 'anx-prod-gift',
+        variantId: null,
+        storageBucket: 'local',
+        storagePath: 'images/products/anexia-daily-routine-kit.jpg',
+        altText: 'ANEXIA Daily Routine Kit 3-piece skincare gift set',
+        sortOrder: 1,
+        isPrimary: true,
+      },
+    ],
     ratingAverage: 4.9,
     reviewCount: 6,
     variants: [
@@ -451,8 +550,8 @@ export const STANDALONE_JOURNAL_POSTS: StorefrontContentPost[] = [
       'Why a gentle cleanser, one targeted serum, and a dependable moisturizer cover most daily skincare needs.',
     bodyMarkdown:
       'A consistent routine works best when it stays uncomplicated.\n\n1. Cleanse without stripping.\n2. Apply a targeted hydrating serum on damp skin.\n3. Seal with a moisturizer matched to your climate.',
-    coverImagePath: '',
-    coverImageAlt: 'Three-step skincare guide',
+    coverImagePath: 'images/products/anexia-daily-routine-kit.jpg',
+    coverImageAlt: 'Three-step ANEXIA skincare routine kit',
     categoryLabel: 'Routine Guide',
     authorName: 'ANEXIA Editorial',
     publishedAt: '2026-12-20T00:00:00Z',
@@ -465,8 +564,8 @@ export const STANDALONE_JOURNAL_POSTS: StorefrontContentPost[] = [
       'Understanding active concentrations, humectants, and barrier-supporting lipids without the guesswork.',
     bodyMarkdown:
       'Ingredients are listed in descending order of concentration down to 1%.\n\nLook for humectants like glycerin and sodium hyaluronate paired with barrier-supporting ceramides or squalane.',
-    coverImagePath: '',
-    coverImageAlt: 'Ingredient label guide',
+    coverImagePath: 'images/banners/philosophy-ritual.jpg',
+    coverImageAlt: 'ANEXIA skincare ingredients and ritual flatlay',
     categoryLabel: 'Ingredients',
     authorName: 'ANEXIA Editorial',
     publishedAt: '2026-12-15T00:00:00Z',
@@ -493,6 +592,8 @@ export function hydrateStandaloneCartLines(
       for (const product of STANDALONE_PRODUCTS) {
         const variant = product.variants.find((v) => v.id === entry.variantId);
         if (!variant) continue;
+        const primaryImg =
+          product.images.find((i) => i.variantId === variant.id) ?? product.images[0];
         return {
           variantId: variant.id,
           productId: product.id,
@@ -500,8 +601,10 @@ export function hydrateStandaloneCartLines(
           productName: product.name,
           variantLabel: variant.label,
           sku: variant.sku,
-          imageUrl: '',
-          imageAlt: product.name,
+          imageUrl: primaryImg
+            ? getPublicStorageUrl(primaryImg.storageBucket, primaryImg.storagePath)
+            : '',
+          imageAlt: primaryImg?.altText || product.name,
           unitPrice: getEffectiveVariantPrice(variant),
           mrp: variant.mrp,
           currency: variant.currency,

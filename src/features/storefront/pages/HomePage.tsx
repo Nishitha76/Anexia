@@ -446,18 +446,32 @@ export function HomePage() {
               {journalPosts.slice(0, 3).map((post) => (
                 <article
                   key={post.id}
-                  className="flex flex-col justify-between rounded-card border border-line-subtle bg-surface-pearl p-5"
+                  className="flex flex-col justify-between overflow-hidden rounded-card border border-line-subtle bg-surface-pearl"
                 >
                   <div>
-                    <p className="text-xs font-medium text-ink-secondary">{post.categoryLabel}</p>
-                    <h3 className="mt-1.5 text-lg font-semibold text-ink-primary">{post.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-secondary">
-                      {post.excerpt}
-                    </p>
+                    {post.coverImagePath && (
+                      <div className="aspect-[16/9] overflow-hidden bg-surface-sand">
+                        <img
+                          src={resolveStorageMediaUrl('content-media', post.coverImagePath)}
+                          alt={post.coverImageAlt || post.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="p-5 pb-0">
+                      <p className="text-xs font-medium text-ink-secondary">{post.categoryLabel}</p>
+                      <h3 className="mt-1.5 text-lg font-semibold text-ink-primary">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-secondary">
+                        {post.excerpt}
+                      </p>
+                    </div>
                   </div>
                   <Link
                     to="/journal"
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-ink-primary hover:underline"
+                    className="mt-4 inline-flex items-center gap-1 px-5 pb-5 text-xs font-medium text-ink-primary hover:underline"
                   >
                     Read Article <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
