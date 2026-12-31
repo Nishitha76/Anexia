@@ -1,0 +1,79 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-surface-ivory);
+    color: var(--color-text-primary);
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(24, 24, 27, 0.12);
+    color: var(--color-brand-burgundy-deep);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-burgundy);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-sunlit-sand {
+    background-color: var(--color-surface-pearl);
+  }
+
+  .bg-philosophy-band {
+    background-color: var(--color-surface-sand);
+  }
+
+  .bg-burgundy-footer {
+    background-color: var(--color-brand-burgundy);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
