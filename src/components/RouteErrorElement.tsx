@@ -46,7 +46,7 @@ export function RouteErrorElement() {
         <Button
           variant="secondary"
           onClick={() => {
-            window.location.href = '/';
+            window.location.href = import.meta.env.BASE_URL;
           }}
         >
           Return Home

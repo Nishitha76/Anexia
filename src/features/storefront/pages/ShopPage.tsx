@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/Button';
@@ -20,7 +20,8 @@ export function ShopPage() {
   const initialCategory = searchParams.get('category') ?? '';
   const initialBrand = searchParams.get('brand') ?? '';
 
-  const isBrandRoute = window.location.pathname.startsWith('/brand/');
+  const { pathname } = useLocation();
+  const isBrandRoute = pathname.startsWith('/brand/');
   const activeCategorySlug = !isBrandRoute && routeSlug ? routeSlug : initialCategory;
   const activeBrandSlug = isBrandRoute && routeSlug ? routeSlug : initialBrand;
 
